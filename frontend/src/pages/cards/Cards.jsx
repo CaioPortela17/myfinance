@@ -6,7 +6,8 @@ import api, { errorMessage } from '../../services/api'
 import { date, money, today, MONTHS_SHORT } from '../../utils/format'
 import { PALETTE } from '../../utils/constants'
 import { CategoryBadge } from '../../utils/icons'
-import { Badge, ColorPicker, EmptyState, ErrorState, PageHeader, ProgressBar, Segmented, Spinner } from '../../components/ui/Misc'
+import { Link } from 'react-router-dom'
+import { Badge, Callout, ColorPicker, EmptyState, ErrorState, PageHeader, ProgressBar, Segmented, Spinner } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -237,7 +238,11 @@ export default function Cards() {
           </>
         }
       />
-      {noAccounts && <p className="mb-4 text-sm text-amber-600">Cadastre uma conta antes: ela será usada para pagar a fatura.</p>}
+      {noAccounts && (
+        <Callout action={<Link to="/app/contas"><Button size="sm" variant="secondary" icon={Plus}>Cadastrar conta</Button></Link>}>
+          Cadastre uma conta antes: ela será usada para pagar a fatura.
+        </Callout>
+      )}
       <div className="mb-4"><Segmented value={tab} onChange={setTab} options={[{ value: 'cards', label: 'Cartões' }, { value: 'purchases', label: 'Compras parceladas' }]} /></div>
 
       {tab === 'cards' && (cards.error ? <ErrorState message={cards.error} onRetry={cards.reload} /> : cards.loading && !cards.data ? <Spinner /> : !list.length ? (
@@ -246,7 +251,7 @@ export default function Cards() {
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {list.map((c) => (
             <div key={c.id} className={`card overflow-hidden ${c.status !== 'active' ? 'opacity-60' : ''}`}>
-              <div className="relative p-5 text-white" style={{ background: `linear-gradient(135deg, ${c.color}, #1b0b38)` }}>
+              <div className="relative p-5 text-white" style={{ background: `linear-gradient(135deg, ${c.color}, #0f172a)` }}>
                 <div className="flex items-start justify-between">
                   <div>
                     <p className="font-display text-2xl">{c.name}</p>
@@ -254,7 +259,7 @@ export default function Cards() {
                   </div>
                   <CreditCard className="h-7 w-7 opacity-80" />
                 </div>
-                <p className="mt-6 text-xs text-white/70 uppercase">Disponível</p>
+                <p className="mt-6 text-xs text-white/70">Disponível</p>
                 <p className="text-2xl font-extrabold">{money(c.available_limit)}</p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-white" style={{ width: `${Math.min(100, c.used_percent)}%` }} /></div>
                 <p className="mt-1 text-xs text-white/70">{money(c.used_limit)} usados de {money(c.credit_limit)}</p>

@@ -1,4 +1,4 @@
-import { LoaderCircle, ChevronLeft, ChevronRight, Inbox } from 'lucide-react'
+import { LoaderCircle, ChevronLeft, ChevronRight, Inbox, Info, CircleAlert } from 'lucide-react'
 import { monthLabel } from '../../utils/format'
 
 const tones = {
@@ -38,9 +38,41 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action }) {
   )
 }
 
+// Faixa de indicadores (mesmo padrão do dashboard). items: [{ label, value, icon, iconClass, valueClass }]
+const STRIP_COLS = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4', 6: 'sm:grid-cols-3 xl:grid-cols-6' }
+export function StatStrip({ items, loading, className = '' }) {
+  return (
+    <dl className={`card grid grid-cols-2 gap-px overflow-hidden bg-slate-100 dark:bg-slate-800 ${STRIP_COLS[items.length] || 'sm:grid-cols-4'} ${className}`}>
+      {items.map(({ label, value, icon: Icon, iconClass = 'text-slate-400', valueClass = '' }) => (
+        <div key={label} className="flex items-center gap-3 bg-white px-4 py-3.5 odd:last:col-span-2 sm:px-5 sm:py-4 sm:odd:last:col-span-1 dark:bg-slate-900">
+          {Icon && <Icon className={`hidden h-5 w-5 shrink-0 sm:block ${iconClass}`} aria-hidden="true" />}
+          <div className="min-w-0">
+            <dt className="text-xs leading-snug text-slate-500 sm:truncate dark:text-slate-400">{label}</dt>
+            <dd className={`font-bold whitespace-nowrap tabular-nums ${valueClass}`}>{loading ? '—' : value}</dd>
+          </div>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+// Aviso em linha (ex.: "cadastre uma conta antes")
+export function Callout({ icon: Icon = Info, children, action, className = '' }) {
+  return (
+    <div className={`mb-6 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:flex-row sm:items-center dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200 ${className}`}>
+      <span className="flex flex-1 items-center gap-3">
+        <Icon className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+        {children}
+      </span>
+      {action}
+    </div>
+  )
+}
+
 export function ErrorState({ message, onRetry }) {
   return (
     <div className="card flex flex-col items-center gap-3 p-8 text-center">
+      <CircleAlert className="h-6 w-6 text-expense" aria-hidden="true" />
       <p className="text-sm text-expense">{message}</p>
       {onRetry && (
         <button onClick={onRetry} className="text-sm font-semibold text-brand-600 hover:underline">
@@ -79,7 +111,7 @@ export function MonthPicker({ year, month, onShift }) {
 
 export function ProgressBar({ percent, color, tone }) {
   const value = Math.max(0, Math.min(100, percent))
-  const bg = tone === 'exceeded' ? '#FF3B5C' : tone === 'warning' ? '#F59E0B' : color || '#22D3EE'
+  const bg = tone === 'exceeded' ? '#dc2626' : tone === 'warning' ? '#f59e0b' : color || '#2563eb'
   return (
     <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
       <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${value}%`, backgroundColor: bg }} />
@@ -89,13 +121,13 @@ export function ProgressBar({ percent, color, tone }) {
 
 export function Segmented({ options, value, onChange }) {
   return (
-    <div className="inline-flex rounded-xl bg-slate-200/70 p-1 dark:bg-slate-800">
+    <div className="inline-flex max-w-full overflow-x-auto rounded-xl bg-slate-200/70 p-1 dark:bg-slate-800">
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           onClick={() => onChange(o.value)}
-          className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
+          className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition ${
             value === o.value ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
           }`}
         >

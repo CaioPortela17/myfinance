@@ -4,7 +4,8 @@ import { Plus, ArrowRight, ArrowLeftRight, Ban } from 'lucide-react'
 import { useApi } from '../../hooks/useApi'
 import api, { errorMessage } from '../../services/api'
 import { date, money, today } from '../../utils/format'
-import { Badge, EmptyState, ErrorState, PageHeader, Spinner } from '../../components/ui/Misc'
+import { Link } from 'react-router-dom'
+import { Badge, Callout, EmptyState, ErrorState, PageHeader, Spinner } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -74,7 +75,11 @@ export default function Transfers() {
           </Button>
         }
       />
-      {options.length < 2 && accounts.data && <p className="mb-4 text-sm text-amber-600">Você precisa de pelo menos duas contas ativas para transferir.</p>}
+      {options.length < 2 && accounts.data && (
+        <Callout action={<Link to="/app/contas"><Button size="sm" variant="secondary" icon={Plus}>Cadastrar conta</Button></Link>}>
+          Você precisa de pelo menos duas contas ativas para transferir.
+        </Callout>
+      )}
 
       {list.error ? (
         <ErrorState message={list.error} onRetry={list.reload} />
@@ -100,7 +105,7 @@ export default function Transfers() {
                 </p>
               </div>
               {t.status === 'canceled' && <Badge>Cancelada</Badge>}
-              <p className="font-bold">{money(t.amount)}</p>
+              <p className="font-bold tabular-nums">{money(t.amount)}</p>
               {t.status !== 'canceled' && (
                 <Button
                   size="icon"

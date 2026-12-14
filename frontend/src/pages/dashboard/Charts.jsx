@@ -10,7 +10,7 @@ const monthTick = (key) => {
   return `${MONTHS_SHORT[Number(m) - 1]}/${y.slice(2)}`
 }
 
-function ChartTooltip({ active, payload, label, labelFormatter }) {
+export function ChartTooltip({ active, payload, label, labelFormatter }) {
   if (!active || !payload?.length) return null
   return (
     <div className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-slate-700 dark:bg-slate-900">
@@ -35,8 +35,8 @@ export function IncomeExpenseChart({ data }) {
         <YAxis tickFormatter={compactMoney} width={70} {...axis} />
         <Tooltip content={<ChartTooltip labelFormatter={monthTick} />} cursor={{ fill: '#94a3b8', fillOpacity: 0.08 }} />
         <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-        <Bar dataKey="income" name="Receitas" fill="#14C38E" radius={[6, 6, 0, 0]} maxBarSize={28} />
-        <Bar dataKey="expense" name="Despesas" fill="#FF3B5C" radius={[6, 6, 0, 0]} maxBarSize={28} />
+        <Bar dataKey="income" name="Receitas" fill="#16a34a" radius={[6, 6, 0, 0]} maxBarSize={28} />
+        <Bar dataKey="expense" name="Despesas" fill="#dc2626" radius={[6, 6, 0, 0]} maxBarSize={28} />
       </BarChart>
     </ResponsiveContainer>
   )
@@ -56,7 +56,7 @@ export function BalanceChart({ data }) {
         <XAxis dataKey="key" tickFormatter={monthTick} {...axis} />
         <YAxis tickFormatter={compactMoney} width={70} {...axis} />
         <Tooltip content={<ChartTooltip labelFormatter={monthTick} />} />
-        <Area type="monotone" dataKey="balance" name="Saldo" stroke="#22D3EE" strokeWidth={2.5} fill="url(#balanceFill)" />
+        <Area type="monotone" dataKey="balance" name="Saldo" stroke="#2563eb" strokeWidth={2.5} fill="url(#balanceFill)" />
       </AreaChart>
     </ResponsiveContainer>
   )
@@ -72,7 +72,7 @@ export function MonthlyExpensesChart({ data }) {
         <Tooltip content={<ChartTooltip labelFormatter={monthTick} />} />
         <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
         <Line type="monotone" dataKey="expected" name="Previsto" stroke="#F59E0B" strokeWidth={2} strokeDasharray="5 4" dot={false} />
-        <Line type="monotone" dataKey="realized" name="Pago" stroke="#FF3B5C" strokeWidth={2.5} dot={{ r: 3 }} />
+        <Line type="monotone" dataKey="realized" name="Pago" stroke="#dc2626" strokeWidth={2.5} dot={{ r: 3 }} />
       </LineChart>
     </ResponsiveContainer>
   )

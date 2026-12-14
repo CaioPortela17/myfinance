@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { Plus, Pencil, Trash2, Lock, RotateCcw } from 'lucide-react'
+import { Plus, Pencil, Trash2, Lock, RotateCcw, Tags } from 'lucide-react'
 import { useApi } from '../../hooks/useApi'
 import api, { errorMessage } from '../../services/api'
 import { CATEGORY_ICONS, PALETTE } from '../../utils/constants'
 import { CategoryBadge, DynamicIcon } from '../../utils/icons'
-import { Badge, ColorPicker, ErrorState, PageHeader, Segmented, Spinner } from '../../components/ui/Misc'
+import { Badge, ColorPicker, EmptyState, ErrorState, PageHeader, Segmented, Spinner } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -142,6 +142,15 @@ export default function Categories() {
         <ErrorState message={error} onRetry={reload} />
       ) : loading && !data ? (
         <Spinner />
+      ) : !items.length ? (
+        <div className="card">
+          <EmptyState
+            icon={Tags}
+            title={`Nenhuma categoria de ${type === 'income' ? 'receita' : 'despesa'}`}
+            description="Crie categorias para organizar seus lançamentos do seu jeito."
+            action={<Button icon={Plus} onClick={() => setForm({})}>Nova categoria</Button>}
+          />
+        </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((c) => (

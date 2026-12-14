@@ -5,20 +5,10 @@ import { useApi } from '../../hooks/useApi'
 import api, { errorMessage } from '../../services/api'
 import { date } from '../../utils/format'
 import { CategoryBadge } from '../../utils/icons'
-import { Badge, PageHeader, Segmented, Spinner } from '../../components/ui/Misc'
+import { Badge, PageHeader, Segmented, Spinner, StatStrip } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import { Field } from '../../components/ui/Field'
-
-function Stat({ icon: Icon, label, value }) {
-  return (
-    <div className="card p-5">
-      <span className="bg-sunset mb-3 flex h-9 w-9 items-center justify-center rounded-xl text-white"><Icon className="h-4 w-4" /></span>
-      <p className="text-xs font-semibold text-slate-500 uppercase">{label}</p>
-      <p className="text-2xl font-extrabold">{value ?? '—'}</p>
-    </div>
-  )
-}
 
 export default function Admin() {
   const [tab, setTab] = useState('overview')
@@ -59,12 +49,14 @@ export default function Admin() {
 
       {tab === 'overview' && (!s ? <Spinner /> : (
         <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <Stat icon={Users} label="Usuários" value={s.users.total} />
-            <Stat icon={UserCheck} label="Ativos" value={s.users.active} />
-            <Stat icon={UserPlus} label="Novos (30 dias)" value={s.users.new_30d} />
-            <Stat icon={Activity} label="Entraram (7 dias)" value={s.users.active_7d} />
-          </div>
+          <StatStrip
+            items={[
+              { label: 'Usuários', value: s.users.total, icon: Users, iconClass: 'text-brand-600' },
+              { label: 'Ativos', value: s.users.active, icon: UserCheck, iconClass: 'text-income' },
+              { label: 'Novos (30 dias)', value: s.users.new_30d, icon: UserPlus, iconClass: 'text-brand-600' },
+              { label: 'Entraram (7 dias)', value: s.users.active_7d, icon: Activity, iconClass: 'text-amber-500' },
+            ]}
+          />
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <section className="card p-5">
               <h2 className="mb-4 font-bold">Uso da plataforma</h2>
@@ -82,7 +74,7 @@ export default function Admin() {
                   return (
                     <li key={m.key} className="flex items-center gap-3 text-sm">
                       <span className="w-16 text-slate-500">{m.key.split('-').reverse().join('/')}</span>
-                      <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="bg-sunset h-full rounded-full" style={{ width: `${(m.total / max) * 100}%` }} /></div>
+                      <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className="h-full rounded-full bg-brand-600" style={{ width: `${(m.total / max) * 100}%` }} /></div>
                       <span className="w-8 text-right font-bold">{m.total}</span>
                     </li>
                   )
@@ -102,7 +94,7 @@ export default function Admin() {
           {!users.data ? <Spinner /> : (
             <div className="card overflow-x-auto">
               <table className="w-full min-w-[760px] text-sm">
-                <thead><tr className="border-b border-slate-100 text-left text-xs text-slate-500 uppercase dark:border-slate-800"><th className="px-4 py-3">Usuário</th><th className="px-4 py-3">Cadastro</th><th className="px-4 py-3">Último acesso</th><th className="px-4 py-3">Uso</th><th className="px-4 py-3">Status</th><th className="px-4 py-3" /></tr></thead>
+                <thead><tr className="border-b border-slate-100 text-left text-xs font-semibold text-slate-500 dark:border-slate-800"><th className="px-4 py-3">Usuário</th><th className="px-4 py-3">Cadastro</th><th className="px-4 py-3">Último acesso</th><th className="px-4 py-3">Uso</th><th className="px-4 py-3">Status</th><th className="px-4 py-3" /></tr></thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {users.data.map((u) => (
                     <tr key={u.id}>

@@ -238,9 +238,7 @@ export default function Goals() {
                     <p className="text-2xl font-extrabold">{money(g.accumulated)}</p>
                     <p className="text-xs text-slate-500">de {money(g.target_amount)}</p>
                   </div>
-                  <p className="text-lg font-bold" style={{ color: g.color }}>
-                    {g.percent}%
-                  </p>
+                  <p className="text-lg font-bold tabular-nums text-slate-700 dark:text-slate-200">{g.percent}%</p>
                 </div>
                 <div className="mt-2">
                   <ProgressBar percent={g.percent} color={g.color} />

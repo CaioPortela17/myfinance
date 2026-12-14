@@ -7,21 +7,15 @@ import api, { errorMessage } from '../../services/api'
 import { compactMoney, date, money, monthRange, shortDate } from '../../utils/format'
 import { STATUS } from '../../utils/constants'
 import { CategoryBadge } from '../../utils/icons'
-import { Badge, EmptyState, ErrorState, PageHeader, ProgressBar, Segmented, Spinner } from '../../components/ui/Misc'
+import { Badge, EmptyState, ErrorState, PageHeader, ProgressBar, Segmented, Spinner, StatStrip } from '../../components/ui/Misc'
+import { ChartTooltip } from '../dashboard/Charts'
 import Button from '../../components/ui/Button'
 
 const now = new Date()
 const defaultRange = monthRange(now.getFullYear(), now.getMonth() + 1)
 
-function Summary({ label, value, tone }) {
-  const color = { green: 'text-income', red: 'text-expense', amber: 'text-amber-600', blue: 'text-brand-600' }[tone] || ''
-  return (
-    <div className="card p-4">
-      <p className="text-xs font-semibold text-slate-500 uppercase">{label}</p>
-      <p className={`mt-1 text-lg font-extrabold ${color}`}>{money(value)}</p>
-    </div>
-  )
-}
+const TONE = { green: 'text-income', red: 'text-expense', amber: 'text-amber-600 dark:text-amber-400', blue: 'text-brand-600 dark:text-brand-200' }
+const summary = (label, value, tone) => ({ label, value: money(value), valueClass: TONE[tone] || '' })
 
 function TransactionsReport({ filters }) {
   const { data, loading, error, reload } = useApi('/reports/transactions', filters)
@@ -31,14 +25,16 @@ function TransactionsReport({ filters }) {
   const t = data.totals
   return (
     <div className={loading ? 'opacity-60' : ''}>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Summary label="Receitas recebidas" value={t.income_realized} tone="green" />
-        <Summary label="Receitas previstas" value={t.income_pending} tone="amber" />
-        <Summary label="Despesas pagas" value={t.expense_realized} tone="red" />
-        <Summary label="Despesas previstas" value={t.expense_pending} tone="amber" />
-        <Summary label="Resultado realizado" value={t.result_realized} tone={t.result_realized < 0 ? 'red' : 'green'} />
-        <Summary label="Resultado previsto" value={t.result_expected} tone="blue" />
-      </div>
+      <StatStrip
+        items={[
+          summary('Receitas recebidas', t.income_realized, 'green'),
+          summary('Receitas previstas', t.income_pending, 'amber'),
+          summary('Despesas pagas', t.expense_realized, 'red'),
+          summary('Despesas previstas', t.expense_pending, 'amber'),
+          summary('Resultado realizado', t.result_realized, t.result_realized < 0 ? 'red' : 'green'),
+          summary('Resultado previsto', t.result_expected, 'blue'),
+        ]}
+      />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="card p-5">
@@ -89,7 +85,7 @@ function TransactionsReport({ filters }) {
       <section className="card mt-6 overflow-x-auto">
         <table className="w-full min-w-[720px] text-sm">
           <thead>
-            <tr className="border-b border-slate-100 text-left text-xs text-slate-500 uppercase dark:border-slate-800">
+            <tr className="border-b border-slate-100 text-left text-xs font-semibold text-slate-500 dark:border-slate-800">
               <th className="px-4 py-3">Data</th>
               <th className="px-4 py-3">Descrição</th>
               <th className="px-4 py-3">Categoria</th>
@@ -104,7 +100,7 @@ function TransactionsReport({ filters }) {
               return (
                 <tr key={r.id}>
                   <td className="px-4 py-2.5 whitespace-nowrap">{date(r.competence_date)}</td>
-                  <td className="px-4 py-2.5">{r.description}</td>
+                  <td className="px-4 py-2.5 font-medium">{r.description}</td>
                   <td className="px-4 py-2.5">{r.category?.name}</td>
                   <td className="px-4 py-2.5">{r.account?.name}</td>
                   <td className="px-4 py-2.5">
@@ -132,12 +128,14 @@ function CashFlowReport({ filters }) {
   if (!data) return null
   return (
     <div className={loading ? 'opacity-60' : ''}>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Summary label="Saldo inicial" value={data.opening_balance} tone="blue" />
-        <Summary label="Entradas" value={data.entries} tone="green" />
-        <Summary label="Saídas" value={data.exits} tone="red" />
-        <Summary label="Saldo final" value={data.closing_balance} tone="blue" />
-      </div>
+      <StatStrip
+        items={[
+          summary('Saldo inicial', data.opening_balance),
+          summary('Entradas', data.entries, 'green'),
+          summary('Saídas', data.exits, 'red'),
+          summary('Saldo final', data.closing_balance, 'blue'),
+        ]}
+      />
       <section className="card mt-6 p-5">
         <h3 className="mb-4 font-bold">Saldo no período</h3>
         {data.series.length ? (
@@ -146,8 +144,8 @@ function CashFlowReport({ filters }) {
               <CartesianGrid vertical={false} stroke="#94a3b8" strokeOpacity={0.2} />
               <XAxis dataKey="date" tickFormatter={shortDate} stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
               <YAxis tickFormatter={compactMoney} width={70} stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v) => money(v)} labelFormatter={date} />
-              <Area type="stepAfter" dataKey="balance" name="Saldo" stroke="#22D3EE" fill="#22D3EE" fillOpacity={0.15} strokeWidth={2} />
+              <Tooltip content={<ChartTooltip labelFormatter={date} />} />
+              <Area type="stepAfter" dataKey="balance" name="Saldo" stroke="#2563eb" fill="#2563eb" fillOpacity={0.12} strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         ) : (
@@ -260,27 +258,27 @@ export default function Reports() {
 
       {tab !== 'goals' && (
         <div className="card mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6 print:hidden">
-          <label className="text-xs font-semibold text-slate-500">
+          <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
             De
-            <input type="date" className="field mt-1" value={filters.start} onChange={set('start')} />
+            <input type="date" className="field mt-1.5" value={filters.start} onChange={set('start')} />
           </label>
-          <label className="text-xs font-semibold text-slate-500">
+          <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
             Até
-            <input type="date" className="field mt-1" value={filters.end} onChange={set('end')} />
+            <input type="date" className="field mt-1.5" value={filters.end} onChange={set('end')} />
           </label>
           {tab === 'transactions' && (
             <>
-              <label className="text-xs font-semibold text-slate-500">
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Tipo
-                <select className="field mt-1" value={filters.type} onChange={(e) => setFilters({ ...filters, type: e.target.value, category_id: '' })}>
+                <select className="field mt-1.5" value={filters.type} onChange={(e) => setFilters({ ...filters, type: e.target.value, category_id: '' })}>
                   <option value="">Receitas e despesas</option>
                   <option value="income">Só receitas</option>
                   <option value="expense">Só despesas</option>
                 </select>
               </label>
-              <label className="text-xs font-semibold text-slate-500">
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Status
-                <select className="field mt-1" value={filters.status} onChange={set('status')}>
+                <select className="field mt-1.5" value={filters.status} onChange={set('status')}>
                   <option value="">Todos</option>
                   <option value="completed">Realizados</option>
                   <option value="pending">Pendentes</option>
@@ -288,9 +286,9 @@ export default function Reports() {
                   <option value="canceled">Cancelados</option>
                 </select>
               </label>
-              <label className="text-xs font-semibold text-slate-500">
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 Categoria
-                <select className="field mt-1" value={filters.category_id} onChange={set('category_id')}>
+                <select className="field mt-1.5" value={filters.category_id} onChange={set('category_id')}>
                   <option value="">Todas</option>
                   {categories.data
                     ?.filter((c) => !filters.type || c.type === filters.type)
@@ -303,9 +301,9 @@ export default function Reports() {
               </label>
             </>
           )}
-          <label className="text-xs font-semibold text-slate-500">
+          <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
             Conta
-            <select className="field mt-1" value={filters.account_id} onChange={set('account_id')}>
+            <select className="field mt-1.5" value={filters.account_id} onChange={set('account_id')}>
               <option value="">Todas</option>
               {accounts.data?.map((a) => (
                 <option key={a.id} value={a.id}>

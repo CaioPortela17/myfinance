@@ -89,7 +89,7 @@ function BudgetEditor({ open, year, month, current, onClose, onSaved }) {
             <div key={c.id} className="flex items-center gap-3">
               <CategoryBadge category={c} size="sm" />
               <span className="flex-1 truncate text-sm font-semibold">{c.name}</span>
-              <MoneyField className="w-40" value={limits[c.id] || 0} onChange={(v) => setLimits({ ...limits, [c.id]: v })} aria-label={`Limite para ${c.name}`} />
+              <MoneyField className="w-36 sm:w-40"value={limits[c.id] || 0} onChange={(v) => setLimits({ ...limits, [c.id]: v })} aria-label={`Limite para ${c.name}`} />
               <button
                 type="button"
                 className="p-1 text-slate-400 hover:text-expense disabled:opacity-0"
@@ -156,8 +156,8 @@ export default function Budgets() {
           <div className="card mb-6 p-5">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold text-slate-500 uppercase">Gasto no mês</p>
-                <p className="text-3xl font-extrabold">
+                <p className="text-sm text-slate-500">Gasto no mês</p>
+                <p className="text-3xl font-extrabold tracking-tight tabular-nums">
                   {money(b.totals.spent)} <span className="text-base font-semibold text-slate-400">/ {money(b.totals.limit)}</span>
                 </p>
               </div>
@@ -200,17 +200,17 @@ export default function Budgets() {
 
       {history.data?.length > 0 && (
         <section className="mt-8">
-          <h2 className="mb-3 text-sm font-bold text-slate-500 uppercase">Histórico</h2>
+          <h2 className="mb-3 font-bold text-slate-600 dark:text-slate-300">Histórico</h2>
           <div className="card divide-y divide-slate-100 dark:divide-slate-800">
             {history.data.map((h) => (
-              <button key={h.id} onClick={() => setPeriod(h.year, h.month)} className="flex w-full items-center gap-4 px-4 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <span className="w-20 text-sm font-semibold capitalize">
+              <button key={h.id} onClick={() => setPeriod(h.year, h.month)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3 text-left hover:bg-slate-50 sm:flex-nowrap dark:hover:bg-slate-800/50">
+                <span className="w-16 text-sm font-semibold capitalize">
                   {MONTHS_SHORT[h.month - 1]}/{h.year}
                 </span>
-                <div className="flex-1">
+                <div className="order-last w-full sm:order-none sm:flex-1">
                   <ProgressBar percent={h.percent} tone={h.percent >= 100 ? 'exceeded' : h.percent >= 80 ? 'warning' : undefined} />
                 </div>
-                <span className="w-48 text-right text-sm text-slate-500">
+                <span className="ml-auto text-right text-sm text-slate-500 tabular-nums sm:ml-0 sm:w-52">
                   {money(h.spent)} / {money(h.limit)}
                 </span>
               </button>

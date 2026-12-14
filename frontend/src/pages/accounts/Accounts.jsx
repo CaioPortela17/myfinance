@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { Plus, Pencil, Trash2, History, Wallet, RotateCcw } from 'lucide-react'
+import { Plus, Pencil, Trash2, History, Wallet, RotateCcw, Scale, TriangleAlert } from 'lucide-react'
 import { useApi } from '../../hooks/useApi'
 import api, { errorMessage } from '../../services/api'
 import { date, money } from '../../utils/format'
 import { ACCOUNT_ICONS, ACCOUNT_TYPES, PALETTE } from '../../utils/constants'
 import { DynamicIcon } from '../../utils/icons'
-import { Badge, ColorPicker, EmptyState, ErrorState, PageHeader, Spinner } from '../../components/ui/Misc'
+import { Badge, ColorPicker, EmptyState, ErrorState, PageHeader, Spinner, StatStrip } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -160,8 +160,8 @@ export default function Accounts() {
         </div>
         {a.status !== 'active' && <Badge>Desativada</Badge>}
       </div>
-      <p className="mt-5 text-xs font-semibold text-slate-500 uppercase">Saldo atual</p>
-      <p className={`text-2xl font-extrabold tracking-tight ${a.balance < 0 ? 'text-expense' : ''}`}>{money(a.balance)}</p>
+      <p className="mt-5 text-xs text-slate-500">Saldo atual</p>
+      <p className={`text-2xl font-extrabold tracking-tight tabular-nums ${a.balance < 0 ? 'text-expense' : ''}`}>{money(a.balance)}</p>
       <p className="text-xs text-slate-500">Saldo inicial {money(a.initial_balance)}</p>
       <div className="mt-4 flex gap-1 border-t border-slate-100 pt-3 dark:border-slate-800">
         <Button size="sm" variant="ghost" icon={History} onClick={() => setStatement(a)}>
@@ -202,7 +202,7 @@ export default function Accounts() {
     <>
       <PageHeader
         title="Contas"
-        description={data ? `Saldo total das contas ativas: ${money(total)}` : 'Suas contas e carteiras.'}
+        description="Onde seu dinheiro fica: contas, poupança e carteira."
         actions={
           <Button icon={Plus} onClick={() => setForm({})}>
             Nova conta
@@ -228,6 +228,14 @@ export default function Accounts() {
         </div>
       ) : (
         <>
+          <StatStrip
+            className="mb-6"
+            items={[
+              { label: 'Saldo total das contas ativas', value: money(total), icon: Scale, iconClass: 'text-brand-600', valueClass: total < 0 ? 'text-expense' : '' },
+              { label: 'Contas ativas', value: active.length, icon: Wallet, iconClass: 'text-brand-600' },
+              { label: 'Com saldo negativo', value: active.filter((a) => a.balance < 0).length, icon: TriangleAlert, iconClass: 'text-amber-500' },
+            ]}
+          />
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {active.map((a) => (
               <Card key={a.id} a={a} />
@@ -235,7 +243,7 @@ export default function Accounts() {
           </div>
           {inactive.length > 0 && (
             <>
-              <h2 className="mt-8 mb-3 text-sm font-bold text-slate-500 uppercase">Desativadas</h2>
+              <h2 className="mt-10 mb-3 font-bold text-slate-600 dark:text-slate-300">Desativadas</h2>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {inactive.map((a) => (
                   <Card key={a.id} a={a} />

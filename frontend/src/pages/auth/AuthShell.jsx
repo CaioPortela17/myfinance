@@ -10,9 +10,9 @@ export default function AuthShell({ title, subtitle, children, footer }) {
         </Link>
         <div>
           <p className="font-display text-5xl leading-[1.05]">Tenha controle do seu dinheiro e alcance seus <span className="text-sunset">objetivos</span>.</p>
-          <p className="mt-4 text-purple-200/80">Receitas, despesas, contas, metas e orçamentos em um só lugar.</p>
+          <p className="mt-4 text-blue-100/80">Receitas, despesas, contas, metas e orçamentos em um só lugar.</p>
         </div>
-        <p className="text-sm text-purple-200/60">© {new Date().getFullYear()} MyFinance</p>
+        <p className="text-sm text-blue-100/60">© {new Date().getFullYear()} MyFinance</p>
       </div>
       <div className="flex flex-col items-center justify-center px-5 py-10">
         <div className="w-full max-w-sm">

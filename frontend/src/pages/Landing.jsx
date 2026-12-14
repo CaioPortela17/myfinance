@@ -47,7 +47,7 @@ export default function Landing() {
           <h1 className="font-display mt-5 text-5xl leading-[1.02] sm:text-7xl">
             Sua vida financeira <span className="text-sunset">organizada</span> em um só lugar.
           </h1>
-          <p className="mt-5 max-w-lg text-lg text-purple-100/80">
+          <p className="mt-5 max-w-lg text-lg text-blue-100/80">
             Tenha controle do seu dinheiro, acompanhe seus gastos e alcance seus objetivos financeiros com o MyFinance.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

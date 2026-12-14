@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Bell, CircleAlert, TriangleAlert, Info } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 
-const ICON = { danger: [CircleAlert, 'text-expense'], warning: [TriangleAlert, 'text-amber-500'], info: [Info, 'text-sunset-cyan'] }
+const ICON = { danger: [CircleAlert, 'text-expense'], warning: [TriangleAlert, 'text-amber-500'], info: [Info, 'text-brand-500'] }
 
 // Sino com as notificações (contas vencendo, faturas, orçamento e metas)
 export default function NotificationBell({ light = false }) {

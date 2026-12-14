@@ -5,7 +5,7 @@ import { useApi } from '../../hooks/useApi'
 import api, { errorMessage } from '../../services/api'
 import { date, money, shortDate, today } from '../../utils/format'
 import { CategoryBadge } from '../../utils/icons'
-import { Badge, EmptyState, ErrorState, PageHeader, Spinner } from '../../components/ui/Misc'
+import { Badge, EmptyState, ErrorState, PageHeader, Spinner, StatStrip } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -96,10 +96,19 @@ export default function Recurrences() {
 
   return (
     <>
-      <PageHeader title="Despesas recorrentes" description={data ? `Custo fixo estimado por mês: ${money(monthly)}` : 'Contas que se repetem.'} actions={<Button icon={Plus} onClick={() => setForm({})}>Nova recorrência</Button>} />
+      <PageHeader title="Despesas recorrentes" description="Contas que se repetem e são lançadas automaticamente." actions={<Button icon={Plus} onClick={() => setForm({})}>Nova recorrência</Button>} />
       {error ? <ErrorState message={error} onRetry={reload} /> : loading && !data ? <Spinner /> : !data?.length ? (
         <div className="card"><EmptyState icon={Repeat} title="Nenhuma despesa recorrente" description="Cadastre aluguel, internet, streaming... O MyFinance lança cada vencimento automaticamente nas suas despesas." action={<Button icon={Plus} onClick={() => setForm({})}>Criar recorrência</Button>} /></div>
       ) : (
+        <>
+        <StatStrip
+          className="mb-6"
+          items={[
+            { label: 'Custo fixo estimado por mês', value: money(monthly), icon: Repeat, iconClass: 'text-expense' },
+            { label: 'Ativas', value: data.filter((r) => r.status === 'active').length, icon: Play, iconClass: 'text-income' },
+            { label: 'Pausadas', value: data.filter((r) => r.status === 'paused').length, icon: Pause, iconClass: 'text-amber-500' },
+          ]}
+        />
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.map((r) => {
             const [tone, label] = STATUS[r.status]
@@ -134,6 +143,7 @@ export default function Recurrences() {
             )
           })}
         </div>
+        </>
       )}
       <RecurrenceForm open={Boolean(form)} rec={form?.id ? form : null} onClose={() => setForm(null)} onSaved={reload} />
       <ConfirmDialog open={Boolean(confirm)} onClose={() => setConfirm(null)} title="Encerrar recorrência?" message="Nenhuma nova despesa será gerada. As já lançadas continuam nas suas despesas." confirmLabel="Encerrar" onConfirm={() => confirm?.run()} />

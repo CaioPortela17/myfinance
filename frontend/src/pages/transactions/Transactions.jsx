@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Plus, Search, Check, Undo2, Pencil, Ban, Trash2, CircleArrowUp, CircleArrowDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Plus, Search, Check, Undo2, Pencil, Ban, Trash2, CircleArrowUp, CircleArrowDown, ChevronLeft, ChevronRight, CircleCheck, Clock } from 'lucide-react'
 import { useApi } from '../../hooks/useApi'
 import { usePeriod } from '../../hooks/usePeriod'
 import api, { errorMessage } from '../../services/api'
 import { date, money, monthRange, today } from '../../utils/format'
 import { STATUS } from '../../utils/constants'
 import { CategoryBadge } from '../../utils/icons'
-import { Badge, EmptyState, ErrorState, MonthPicker, PageHeader, Segmented, Spinner } from '../../components/ui/Misc'
+import { Badge, EmptyState, ErrorState, MonthPicker, PageHeader, Segmented, Spinner, StatStrip } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import TransactionForm from './TransactionForm'
@@ -91,20 +91,14 @@ export default function Transactions({ type }) {
       />
 
       {totals && (
-        <div className="mb-4 grid grid-cols-3 gap-3">
-          <div className="card p-4">
-            <p className="text-xs font-semibold text-slate-500 uppercase">Total</p>
-            <p className="mt-1 text-lg font-extrabold">{money(totals[`${type}_total`])}</p>
-          </div>
-          <div className="card p-4">
-            <p className="text-xs font-semibold text-slate-500 uppercase">{isIncome ? 'Recebido' : 'Pago'}</p>
-            <p className={`mt-1 text-lg font-extrabold ${isIncome ? 'text-income' : 'text-expense'}`}>{money(totals[`${type}_realized`])}</p>
-          </div>
-          <div className="card p-4">
-            <p className="text-xs font-semibold text-slate-500 uppercase">Pendente</p>
-            <p className="mt-1 text-lg font-extrabold text-amber-600">{money(totals[`${type}_pending`])}</p>
-          </div>
-        </div>
+        <StatStrip
+          className="mb-4"
+          items={[
+            { label: `Total ${status === 'overdue' ? 'vencido' : 'no mês'}`, value: money(totals[`${type}_total`]), icon: isIncome ? CircleArrowUp : CircleArrowDown, iconClass: isIncome ? 'text-income' : 'text-expense' },
+            { label: isIncome ? 'Recebido' : 'Pago', value: money(totals[`${type}_realized`]), icon: CircleCheck, iconClass: isIncome ? 'text-income' : 'text-expense' },
+            { label: 'Pendente', value: money(totals[`${type}_pending`]), icon: Clock, iconClass: 'text-amber-500' },
+          ]}
+        />
       )}
 
       <div className="card mb-4 flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
@@ -160,7 +154,7 @@ export default function Transactions({ type }) {
               return (
                 <li key={t.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:flex-nowrap">
                   <CategoryBadge category={t.category} />
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-[calc(100%-3.25rem)] sm:basis-auto">
                     <p className={`truncate font-semibold ${t.status === 'canceled' ? 'text-slate-400 line-through' : ''}`}>{t.description}</p>
                     <p className="truncate text-xs text-slate-500">
                       {t.category?.name} · {t.account?.name} · {date(t.competence_date)}
@@ -168,8 +162,9 @@ export default function Transactions({ type }) {
                       {t.payment_date && ` · ${isIncome ? 'recebida' : 'paga'} ${date(t.payment_date)}`}
                     </p>
                   </div>
+                  <span className="w-10 shrink-0 sm:hidden" aria-hidden="true" />
                   <Badge tone={st.tone}>{st.label}</Badge>
-                  <p className={`w-28 text-right font-bold ${isIncome ? 'text-income' : 'text-expense'}`}>{money(t.amount)}</p>
+                  <p className={`text-right font-bold tabular-nums sm:w-28 ${isIncome ? 'text-income' : 'text-expense'}`}>{money(t.amount)}</p>
                   <div className="ml-auto flex items-center gap-0.5 sm:ml-0">
                     {t.status === 'pending' && (
                       <Button size="sm" variant="success" icon={Check} onClick={() => settle(t)}>

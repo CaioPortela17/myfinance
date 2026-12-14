@@ -9,7 +9,7 @@ import { usePeriod } from '../../hooks/usePeriod'
 import api, { errorMessage } from '../../services/api'
 import { money, shortDate, today } from '../../utils/format'
 import { CategoryBadge } from '../../utils/icons'
-import { EmptyState, MonthPicker, PageHeader, ProgressBar, Skeleton } from '../../components/ui/Misc'
+import { EmptyState, MonthPicker, PageHeader, ProgressBar, Skeleton, StatStrip } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
 import Logo from '../../components/Logo'
 import { useAuth } from '../../contexts/AuthContext'
@@ -141,22 +141,16 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <dl className="card mt-4 grid grid-cols-2 divide-slate-100 sm:grid-cols-4 sm:divide-x dark:divide-slate-800">
-        {[
-          ['Despesas pendentes', money(s?.expense_pending), Clock, 'text-amber-500'],
-          ['Despesas pagas', money(s?.expense_paid), CircleCheck, 'text-expense'],
-          ['Receitas recebidas', money(s?.income_received), CircleCheck, 'text-income'],
-          ['Lançamentos no mês', s?.count_month ?? 0, Hash, 'text-slate-400'],
-        ].map(([label, value, Icon, color]) => (
-          <div key={label} className="flex items-center gap-3 px-5 py-4">
-            <Icon className={`h-5 w-5 shrink-0 ${color}`} aria-hidden="true" />
-            <div className="min-w-0">
-              <dt className="truncate text-xs text-slate-500 dark:text-slate-400">{label}</dt>
-              <dd className="font-bold tabular-nums">{summary.loading && !s ? '—' : value}</dd>
-            </div>
-          </div>
-        ))}
-      </dl>
+      <StatStrip
+        className="mt-4"
+        loading={summary.loading && !s}
+        items={[
+          { label: 'Despesas pendentes', value: money(s?.expense_pending), icon: Clock, iconClass: 'text-amber-500' },
+          { label: 'Despesas pagas', value: money(s?.expense_paid), icon: CircleCheck, iconClass: 'text-expense' },
+          { label: 'Receitas recebidas', value: money(s?.income_received), icon: CircleCheck, iconClass: 'text-income' },
+          { label: 'Lançamentos no mês', value: s?.count_month ?? 0, icon: Hash },
+        ]}
+      />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Panel title="Receitas x Despesas">{cashFlow.data ? <IncomeExpenseChart data={cashFlow.data} /> : <Skeleton className="h-64" />}</Panel>
