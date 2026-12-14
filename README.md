@@ -16,7 +16,7 @@ Projeto Full Stack da formação **Digital College (turma FS37)**.
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&labelColor=20232a)](https://www.postgresql.org/)
 [![JWT](https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white&labelColor=20232a)](https://jwt.io/)
 
-**🔗 [Acessar o MyFinance](LINK_FRONTEND)** · API: [LINK_API/api/health](LINK_API/api/health)
+**🔗 [Acessar o MyFinance](https://myfinance-tawny-beta.vercel.app)** · API: [https://myfinance-api-delta.vercel.app/api/health](https://myfinance-api-delta.vercel.app/api/health)
 
 </div>
 
