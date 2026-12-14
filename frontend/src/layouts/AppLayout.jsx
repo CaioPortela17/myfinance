@@ -30,8 +30,8 @@ function Sidebar({ onNavigate }) {
   const navigate = useNavigate()
 
   const link = ({ isActive }) =>
-    `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-      isActive ? "bg-sunset text-white shadow-lg shadow-pink-600/30" : 'text-purple-100/70 hover:bg-white/6 hover:text-white'
+    `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+      isActive ? "bg-sunset text-white" : 'text-slate-300 hover:bg-white/6 hover:text-white'
     }`
 
   return (
@@ -40,7 +40,7 @@ function Sidebar({ onNavigate }) {
         <Logo light />
         <span className="hidden lg:block"><NotificationBell light /></span>
       </div>
-      <nav className="flex-1 space-y-1 overflow-y-auto">
+      <nav className="flex-1 space-y-0.5 overflow-y-auto">
         {NAV.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end} className={link} onClick={onNavigate}>
             <Icon className="h-[18px] w-[18px]" />
@@ -55,7 +55,7 @@ function Sidebar({ onNavigate }) {
         )}
       </nav>
       <div className="mt-4 space-y-1 border-t border-white/10 pt-4">
-        <button onClick={toggle} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-purple-100/70 hover:bg-white/6 hover:text-white">
+        <button onClick={toggle} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-white/6 hover:text-white">
           {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
           {theme === 'dark' ? 'Tema claro' : 'Tema escuro'}
         </button>
@@ -70,7 +70,7 @@ function Sidebar({ onNavigate }) {
             logout()
             navigate('/login')
           }}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-purple-100/70 hover:bg-white/6 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-white/6 hover:text-white"
         >
           <LogOut className="h-[18px] w-[18px]" /> Sair
         </button>

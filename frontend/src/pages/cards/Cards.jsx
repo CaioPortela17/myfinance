@@ -267,7 +267,7 @@ export default function Cards() {
                     <span className="font-extrabold">{money(c.current_invoice.total)}</span>
                   </button>
                 ) : <p className="text-sm text-slate-500">Nenhuma fatura em aberto.</p>}
-                {c.overdue_invoices > 0 && <p className="mt-2 text-xs font-semibold text-expense">{c.overdue_invoices} fatura(s) vencida(s)</p>}
+                {c.overdue_invoices > 0 && <p className="mt-2 text-xs font-semibold text-expense">{c.overdue_invoices} {c.overdue_invoices === 1 ? "fatura vencida" : "faturas vencidas"}</p>}
                 <div className="mt-3 flex gap-1">
                   {c.status === 'active' && <Button size="sm" variant="ghost" icon={ShoppingBag} onClick={() => setPurchase({ cardId: c.id })}>Compra</Button>}
                   <Button size="sm" variant="ghost" icon={Receipt} onClick={() => setInvoicesOf(c)}>Faturas</Button>

@@ -85,3 +85,10 @@
 .font-display { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; }
 
 .glow-pink { box-shadow: 0 4px 14px -6px rgb(37 99 235 / 0.45); }
+
+/* ---------- Superfícies do navegador ---------- */
+::selection { background: rgb(37 99 235 / 0.22); }
+:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; border-radius: 0.5rem; }
+* { scrollbar-width: thin; scrollbar-color: rgb(100 116 139 / 0.45) transparent; }
+input, textarea { caret-color: #2563eb; }
+table, .tabular-nums { font-variant-numeric: tabular-nums; }

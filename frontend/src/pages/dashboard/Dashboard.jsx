@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import {
-  Wallet, CircleArrowUp, CircleArrowDown, Scale, Clock, CircleCheck, Hash, TriangleAlert, Plus, Check, Target,
+  CircleArrowUp, CircleArrowDown, Scale, Clock, CircleCheck, Hash, TriangleAlert, Plus, Check, Target,
 } from 'lucide-react'
 import { useApi } from '../../hooks/useApi'
 import { usePeriod } from '../../hooks/usePeriod'
@@ -11,27 +11,29 @@ import { money, shortDate, today } from '../../utils/format'
 import { CategoryBadge } from '../../utils/icons'
 import { EmptyState, MonthPicker, PageHeader, ProgressBar, Skeleton } from '../../components/ui/Misc'
 import Button from '../../components/ui/Button'
+import Logo from '../../components/Logo'
+import { useAuth } from '../../contexts/AuthContext'
 import TransactionForm from '../transactions/TransactionForm'
 import { BalanceChart, CategoryDonut, IncomeExpenseChart, MonthlyExpensesChart } from './Charts'
 
-function Stat({ label, value, icon: Icon, tone = 'slate', hint, loading }) {
-  const tones = {
-    blue: 'bg-brand-50 text-brand-600 dark:bg-brand-600/15',
-    green: 'bg-green-50 text-income dark:bg-green-500/15',
-    red: 'bg-red-50 text-expense dark:bg-red-500/15',
-    amber: 'bg-amber-50 text-amber-600 dark:bg-amber-500/15',
-    slate: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
-  }
+function greeting() {
+  const h = Number(new Intl.DateTimeFormat('pt-BR', { hour: 'numeric', hour12: false, timeZone: 'America/Sao_Paulo' }).format(new Date()))
+  return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'
+}
+
+function FlowCard({ label, icon: Icon, tone, total, done, doneLabel, loading }) {
+  const [txt, bar] = tone === 'income' ? ['text-income', 'bg-income'] : ['text-expense', 'bg-expense']
+  const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0
   return (
-    <div className="card p-4 sm:p-5">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{label}</p>
-        <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tones[tone]}`}>
-          <Icon className="h-4 w-4" />
-        </span>
+    <div className="card p-5">
+      <div className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <Icon className={`h-4 w-4 ${txt}`} aria-hidden="true" /> {label}
       </div>
-      {loading ? <Skeleton className="mt-3 h-7 w-32" /> : <p className="mt-2 text-xl font-extrabold tracking-tight sm:text-2xl">{value}</p>}
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+      {loading ? <Skeleton className="mt-2 h-8 w-36" /> : <p className="mt-1 text-2xl font-extrabold tabular-nums">{money(total)}</p>}
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+        <div className={`h-full rounded-full ${bar} transition-[width] duration-700 ease-out`} style={{ width: `${pct}%` }} />
+      </div>
+      <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{money(done)} {doneLabel} · {pct}%</p>
     </div>
   )
 }
@@ -61,6 +63,7 @@ export default function Dashboard() {
   const budget = useApi('/budgets/current', params)
   const accounts = useApi('/accounts', { status: 'active' })
   const [form, setForm] = useState(null)
+  const { user } = useAuth()
 
   const reloadAll = () => [summary, cashFlow, byCategory, monthly, recent, upcoming, budget, accounts].forEach((r) => r.reload())
 
@@ -112,23 +115,48 @@ export default function Dashboard() {
         </Link>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Stat label="Saldo total" value={money(s?.total_balance)} icon={Wallet} tone="blue" loading={summary.loading} hint="Soma das contas ativas" />
-        <Stat label="Receitas do mês" value={money(s?.income_month)} icon={CircleArrowUp} tone="green" loading={summary.loading} hint={s && `${money(s.income_received)} recebidas`} />
-        <Stat label="Despesas do mês" value={money(s?.expense_month)} icon={CircleArrowDown} tone="red" loading={summary.loading} hint={s && `${money(s.expense_paid)} pagas`} />
-        <Stat
-          label="Resultado do mês"
-          value={<span className={s?.result_month < 0 ? 'text-expense' : 'text-income'}>{money(s?.result_month)}</span>}
-          icon={Scale}
-          tone={s?.result_month < 0 ? 'red' : 'green'}
-          loading={summary.loading}
-          hint="Recebido − pago"
-        />
-        <Stat label="Despesas pendentes" value={money(s?.expense_pending)} icon={Clock} tone="amber" loading={summary.loading} />
-        <Stat label="Despesas pagas" value={money(s?.expense_paid)} icon={CircleCheck} tone="red" loading={summary.loading} />
-        <Stat label="Receitas recebidas" value={money(s?.income_received)} icon={CircleCheck} tone="green" loading={summary.loading} />
-        <Stat label="Lançamentos no mês" value={s?.count_month ?? 0} icon={Hash} loading={summary.loading} />
-      </div>
+      <section className="grid gap-4 lg:grid-cols-5">
+        <div className="relative overflow-hidden rounded-3xl bg-navy-900 p-6 ring-1 ring-white/5 dark:bg-[#14234a] text-white shadow-[0_18px_40px_-24px_rgb(15_23_42/0.8)] sm:p-7 lg:col-span-3">
+          <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-brand-600/25 blur-3xl" />
+          <div className="relative flex items-start justify-between gap-4">
+            <div>
+              <p className="text-sm text-blue-100/80">{greeting()}, {user?.name?.split(' ')[0]}! Este é o seu saldo hoje.</p>
+              {summary.loading && !s ? <Skeleton className="mt-3 h-11 w-56 bg-white/10" /> : (
+                <p className="mt-2 text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl">{money(s?.total_balance)}</p>
+              )}
+              <p className="mt-1 text-xs text-blue-100/70">Soma de todas as contas ativas</p>
+            </div>
+            <Logo mark className="hidden sm:inline-flex" />
+          </div>
+          <div className="relative mt-6 flex flex-wrap items-center gap-2">
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${s?.result_month < 0 ? 'bg-red-500/15 text-red-200' : 'bg-emerald-500/15 text-emerald-200'}`}>
+              <Scale className="h-4 w-4" /> Resultado do mês {money(s?.result_month)}
+            </span>
+            <span className="text-xs text-blue-100/70">recebido menos pago</span>
+          </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
+          <FlowCard label="Receitas do mês" icon={CircleArrowUp} tone="income" total={s?.income_month} done={s?.income_received} doneLabel="recebidas" loading={summary.loading && !s} />
+          <FlowCard label="Despesas do mês" icon={CircleArrowDown} tone="expense" total={s?.expense_month} done={s?.expense_paid} doneLabel="pagas" loading={summary.loading && !s} />
+        </div>
+      </section>
+
+      <dl className="card mt-4 grid grid-cols-2 divide-slate-100 sm:grid-cols-4 sm:divide-x dark:divide-slate-800">
+        {[
+          ['Despesas pendentes', money(s?.expense_pending), Clock, 'text-amber-500'],
+          ['Despesas pagas', money(s?.expense_paid), CircleCheck, 'text-expense'],
+          ['Receitas recebidas', money(s?.income_received), CircleCheck, 'text-income'],
+          ['Lançamentos no mês', s?.count_month ?? 0, Hash, 'text-slate-400'],
+        ].map(([label, value, Icon, color]) => (
+          <div key={label} className="flex items-center gap-3 px-5 py-4">
+            <Icon className={`h-5 w-5 shrink-0 ${color}`} aria-hidden="true" />
+            <div className="min-w-0">
+              <dt className="truncate text-xs text-slate-500 dark:text-slate-400">{label}</dt>
+              <dd className="font-bold tabular-nums">{summary.loading && !s ? '—' : value}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Panel title="Receitas x Despesas">{cashFlow.data ? <IncomeExpenseChart data={cashFlow.data} /> : <Skeleton className="h-64" />}</Panel>
