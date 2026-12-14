@@ -73,7 +73,7 @@ function RecurrenceForm({ open, rec, onClose, onSaved }) {
         </div>
         {rec && (
           <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-800">
-            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-pink-600" checked={Boolean(form.apply_to_pending)} onChange={(e) => setForm({ ...form, apply_to_pending: e.target.checked })} />
+            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-blue-600" checked={Boolean(form.apply_to_pending)} onChange={(e) => setForm({ ...form, apply_to_pending: e.target.checked })} />
             <span><strong>Aplicar também nas despesas já geradas e não pagas</strong><br /><span className="text-slate-500">Desmarcado, a mudança vale só para as próximas ocorrências.</span></span>
           </label>
         )}

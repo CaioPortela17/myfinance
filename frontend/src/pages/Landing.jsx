@@ -18,7 +18,7 @@ export default function Landing() {
     <div className="min-h-dvh bg-white dark:bg-slate-950">
       <div className="bg-night relative overflow-hidden text-white">
       {/* Sol retrô do pôr do sol de Vice City */}
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-sunset opacity-25 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-sunset opacity-0" />
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <Logo light />
         <nav className="flex items-center gap-2">
@@ -41,7 +41,7 @@ export default function Landing() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-20 lg:grid-cols-2 lg:pt-16">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sunset-gold">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-200">
             <ShieldCheck className="h-3.5 w-3.5" /> Gratuito e seus dados só seus
           </span>
           <h1 className="font-display mt-5 text-5xl leading-[1.02] sm:text-7xl">
@@ -64,7 +64,7 @@ export default function Landing() {
 
         {/* Prévia ilustrativa do dashboard */}
         <div className="relative" aria-hidden="true">
-          <div className="absolute -inset-6 rounded-[2rem] bg-sunset opacity-40 blur-2xl" />
+          <div className="absolute -inset-6 rounded-[2rem] opacity-0" />
           <div className="relative rounded-3xl border border-white/10 bg-navy-950/80 p-5 shadow-2xl backdrop-blur">
             <p className="text-xs font-medium text-blue-200/70">Saldo total</p>
             <p className="mt-1 text-3xl font-extrabold text-white">R$ 12.480,90</p>

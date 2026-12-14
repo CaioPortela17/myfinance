@@ -48,8 +48,8 @@ export function BalanceChart({ data }) {
       <AreaChart data={data} margin={{ left: -8, right: 8, top: 8 }}>
         <defs>
           <linearGradient id="balanceFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#FF2D95" stopOpacity={0.3} />
-            <stop offset="100%" stopColor="#FF2D95" stopOpacity={0} />
+            <stop offset="0%" stopColor="#2563EB" stopOpacity={0.3} />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity={0} />
           </linearGradient>
         </defs>
         <CartesianGrid vertical={false} stroke="#94a3b8" strokeOpacity={0.2} />

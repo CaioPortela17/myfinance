@@ -123,7 +123,7 @@ export default function Admin() {
 
       {tab === 'categories' && (
         <>
-          <Button icon={Plus} className="mb-4" onClick={() => setNewCat({ name: '', type: 'expense', color: '#FF2D95', icon: 'tag' })}>Nova categoria padrão</Button>
+          <Button icon={Plus} className="mb-4" onClick={() => setNewCat({ name: '', type: 'expense', color: '#2563EB', icon: 'tag' })}>Nova categoria padrão</Button>
           {!categories.data ? <Spinner /> : (
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {categories.data.map((c) => (

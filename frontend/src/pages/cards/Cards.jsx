@@ -23,7 +23,7 @@ function CardForm({ open, card, accounts, onClose, onSaved }) {
     setForm(
       card
         ? { ...card, credit_limit: toCents(card.credit_limit), account_id: String(card.account_id) }
-        : { name: '', institution: '', credit_limit: 0, closing_day: 5, due_day: 15, account_id: String(accounts[0]?.id || ''), color: '#FF2D95' }
+        : { name: '', institution: '', credit_limit: 0, closing_day: 5, due_day: 15, account_id: String(accounts[0]?.id || ''), color: '#2563EB' }
     )
   }, [open, card, accounts])
 
@@ -59,7 +59,7 @@ function CardForm({ open, card, accounts, onClose, onSaved }) {
         <Field as="select" label="Conta que paga a fatura" value={form.account_id || ''} onChange={set('account_id')}>
           {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
         </Field>
-        <div><span className="field-label">Cor</span><ColorPicker colors={['#FF2D95', '#FF7A1A', '#7B2CBF', '#22D3EE', ...PALETTE.slice(1, 6)]} value={form.color} onChange={(color) => setForm({ ...form, color })} /></div>
+        <div><span className="field-label">Cor</span><ColorPicker colors={['#2563EB', '#FF7A1A', '#7B2CBF', '#22D3EE', ...PALETTE.slice(1, 6)]} value={form.color} onChange={(color) => setForm({ ...form, color })} /></div>
       </form>
     </Modal>
   )
