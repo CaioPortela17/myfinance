@@ -52,6 +52,11 @@ export default function Login() {
             {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
+        <div className="-mt-1 text-right">
+          <Link to="/esqueci-senha" className="text-sm font-semibold text-brand-600 hover:underline">
+            Esqueci minha senha
+          </Link>
+        </div>
         <Button type="submit" size="lg" loading={loading} className="w-full">
           Entrar
         </Button>

@@ -16,19 +16,22 @@ export default function Landing() {
   const { user } = useAuth()
   return (
     <div className="min-h-dvh bg-white dark:bg-slate-950">
+      <div className="bg-night relative overflow-hidden text-white">
+      {/* Sol retrô do pôr do sol de Vice City */}
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-sunset opacity-25 blur-3xl" />
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <Logo />
+        <Logo light />
         <nav className="flex items-center gap-2">
           {user ? (
-            <Link to="/app" className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+            <Link to="/app" className="bg-sunset glow-pink rounded-xl px-4 py-2 text-sm font-semibold text-white hover:brightness-110">
               Ir para o app
             </Link>
           ) : (
             <>
-              <Link to="/login" className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+              <Link to="/login" className="rounded-xl px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/10">
                 Entrar
               </Link>
-              <Link to="/cadastro" className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+              <Link to="/cadastro" className="bg-sunset glow-pink rounded-xl px-4 py-2 text-sm font-semibold text-white hover:brightness-110">
                 Criar conta
               </Link>
             </>
@@ -38,21 +41,21 @@ export default function Landing() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-20 lg:grid-cols-2 lg:pt-16">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 dark:bg-green-500/10 dark:text-green-400">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sunset-gold">
             <ShieldCheck className="h-3.5 w-3.5" /> Gratuito e seus dados só seus
           </span>
-          <h1 className="mt-5 text-4xl leading-[1.1] font-extrabold tracking-tight text-navy-900 sm:text-5xl dark:text-white">
-            Sua vida financeira organizada em um só lugar.
+          <h1 className="font-display mt-5 text-5xl leading-[1.02] sm:text-7xl">
+            Sua vida financeira <span className="text-sunset">organizada</span> em um só lugar.
           </h1>
-          <p className="mt-5 max-w-lg text-lg text-slate-600 dark:text-slate-400">
+          <p className="mt-5 max-w-lg text-lg text-purple-100/80">
             Tenha controle do seu dinheiro, acompanhe seus gastos e alcance seus objetivos financeiros com o MyFinance.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to={user ? '/app' : '/cadastro'} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700">
+            <Link to={user ? '/app' : '/cadastro'} className="inline-flex items-center gap-2 bg-sunset glow-pink rounded-xl px-6 py-3 font-semibold text-white hover:brightness-110">
               Começar agora <ArrowRight className="h-4 w-4" />
             </Link>
             {!user && (
-              <Link to="/login" className="rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-900">
+              <Link to="/login" className="rounded-xl border border-white/25 px-6 py-3 font-semibold text-white hover:bg-white/10">
                 Já tenho conta
               </Link>
             )}
@@ -61,8 +64,8 @@ export default function Landing() {
 
         {/* Prévia ilustrativa do dashboard */}
         <div className="relative" aria-hidden="true">
-          <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-brand-100 via-white to-green-100 blur-2xl dark:from-brand-600/20 dark:via-slate-950 dark:to-green-500/10" />
-          <div className="relative rounded-3xl bg-navy-900 p-5 shadow-2xl">
+          <div className="absolute -inset-6 rounded-[2rem] bg-sunset opacity-40 blur-2xl" />
+          <div className="relative rounded-3xl border border-white/10 bg-navy-950/80 p-5 shadow-2xl backdrop-blur">
             <p className="text-xs font-medium text-blue-200/70">Saldo total</p>
             <p className="mt-1 text-3xl font-extrabold text-white">R$ 12.480,90</p>
             <div className="mt-5 grid grid-cols-2 gap-3">
@@ -86,14 +89,15 @@ export default function Landing() {
           </div>
         </div>
       </section>
+      </div>
 
       <section className="border-t border-slate-100 bg-slate-50 py-20 dark:border-slate-900 dark:bg-slate-900/40">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Tudo o que você precisa para cuidar do seu dinheiro</h2>
+          <h2 className="font-display text-3xl sm:text-4xl">Tudo o que você precisa para cuidar do seu dinheiro</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, text }) => (
               <div key={title} className="card p-6">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-600/15">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-sunset text-white">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-bold">{title}</h3>

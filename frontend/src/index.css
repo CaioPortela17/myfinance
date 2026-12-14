@@ -4,16 +4,23 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-navy-950: #0b1437;
-  --color-navy-900: #172554;
-  --color-navy-800: #1e3a8a;
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-income: #16a34a;
-  --color-expense: #dc2626;
+  --font-display: 'Anton', 'Plus Jakarta Sans', sans-serif;
+  /* Paleta inspirada no pôr do sol de Vice City */
+  --color-navy-950: #0d0620;
+  --color-navy-900: #1b0b38;
+  --color-navy-800: #2e1065;
+  --color-brand-50: #fff0f7;
+  --color-brand-100: #ffd6ea;
+  --color-brand-200: #ffadd4;
+  --color-brand-500: #ff5cad;
+  --color-brand-600: #ff2d95;
+  --color-brand-700: #e0127a;
+  --color-sunset-orange: #ff7a1a;
+  --color-sunset-gold: #ffc857;
+  --color-sunset-cyan: #22d3ee;
+  --color-sunset-purple: #7b2cbf;
+  --color-income: #14c38e;
+  --color-expense: #ff3b5c;
 }
 
 @layer base {
@@ -21,7 +28,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-[#fbf7fd] text-slate-900 antialiased dark:bg-[#0b0616] dark:text-slate-100;
     font-feature-settings: 'tnum' 1; /* números tabulares: valores alinhados */
   }
   input,
@@ -70,3 +77,14 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in, .animate-pop-in { animation: none; }
 }
+
+/* ---------- Identidade "Vice City" ---------- */
+.bg-sunset { background-image: linear-gradient(135deg, #ff2d95 0%, #ff7a1a 55%, #ffc857 100%); }
+.bg-night { background-image: linear-gradient(180deg, #1b0b38 0%, #2a0c4e 60%, #4a0d4f 100%); }
+.text-sunset {
+  background-image: linear-gradient(90deg, #ff2d95, #ff7a1a 60%, #ffc857);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.font-display { font-family: var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; }
+h1.font-extrabold { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; }
+.glow-pink { box-shadow: 0 10px 30px -10px rgb(255 45 149 / 0.55); }

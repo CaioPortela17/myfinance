@@ -26,11 +26,15 @@ Projeto Full Stack da formação **Digital College (turma FS37)**.
 
 | Módulo | O que faz |
 |---|---|
-| 🔐 **Autenticação** | Cadastro, login com **token JWT**, senha criptografada com **bcrypt**, perfil, troca de senha e exclusão da conta (LGPD) |
+| 🔐 **Autenticação** | Cadastro, login com **token JWT**, recuperação de senha por e-mail, senha criptografada com **bcrypt**, perfil, troca de senha e exclusão da conta (LGPD) |
 | 📊 **Dashboard** | Saldo total, receitas/despesas do mês, resultado, pendências, 4 gráficos, próximas contas a vencer, alertas de orçamento e metas |
 | 🏦 **Contas** | Corrente, poupança, carteira, digital, dinheiro e investimentos, com saldo calculado pelas movimentações e extrato |
 | 🏷️ **Categorias** | 17 categorias padrão (protegidas) + categorias personalizadas com cor e ícone |
 | ⬆️⬇️ **Receitas e despesas** | Status pendente / pago / recebido / vencido / cancelado, filtros, busca e paginação |
+| 💳 **Cartões de crédito** | Limite disponível, faturas por fechamento/vencimento, compras parceladas e pagamento de fatura sem contar a despesa duas vezes |
+| 🔂 **Recorrências** | Aluguel, internet, academia... gera os vencimentos sozinho (semanal a anual), com pausa e edição das pendentes |
+| 🔔 **Notificações** | Contas vencendo, faturas, orçamento estourando e prazos de metas |
+| 🛡️ **Administração** | Indicadores da plataforma, ativar/desativar usuários e categorias padrão (sem acesso aos lançamentos) |
 | 🔁 **Transferências** | Entre contas próprias, sem contar como receita ou despesa |
 | 🎯 **Metas** | Aportes, retiradas, histórico e conclusão automática |
 | 📉 **Orçamentos** | Limite mensal por categoria, alerta em 80% e aviso de estouro, histórico por mês |
@@ -77,7 +81,7 @@ As regras do briefing (RN001–RN078) ficam no **backend**, nos `services`. As p
 
 ### Modelo de dados
 
-`users` · `accounts` · `categories` · `transactions` · `financial_movements` · `transfers` · `financial_goals` · `goal_contributions` · `budgets` · `budget_categories`
+`users` · `password_resets` · `accounts` · `categories` · `transactions` · `financial_movements` · `transfers` · `financial_goals` · `goal_contributions` · `budgets` · `budget_categories` · `credit_cards` · `invoices` · `purchases` · `installments` · `recurring_expenses`
 
 ## 🚀 Como rodar localmente
 
@@ -129,9 +133,15 @@ Todas as rotas, menos as de `/auth/register` e `/auth/login`, exigem o header `A
 - **API:** **Vercel** (Express como função serverless, em `backend/api/index.js`)
 - **Frontend:** **Vercel** (build estático do Vite)
 
-## 🛣️ Próximos passos
+## 📐 Diagramas
 
-Cartões de crédito e faturas, compras parceladas, despesas recorrentes, recuperação de senha por e-mail e painel administrativo.
+Diagrama entidade-relacionamento, casos de uso e arquitetura em [docs/diagramas.md](docs/diagramas.md).
+
+## 🛡️ Tornar um usuário administrador
+
+```bash
+cd backend && node scripts/make-admin.js email@exemplo.com
+```
 
 ---
 

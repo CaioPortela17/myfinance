@@ -31,7 +31,7 @@ export const STATUS = {
   },
 }
 
-export const PALETTE = ['#2563EB', '#16A34A', '#DC2626', '#F97316', '#F59E0B', '#8B5CF6', '#EC4899', '#0EA5E9', '#14B8A6', '#6366F1', '#84CC16', '#64748B']
+export const PALETTE = ['#22D3EE', '#14C38E', '#FF3B5C', '#F97316', '#F59E0B', '#8B5CF6', '#EC4899', '#0EA5E9', '#14B8A6', '#6366F1', '#84CC16', '#64748B']
 
 export const CATEGORY_ICONS = [
   'tag', 'utensils', 'home', 'car', 'heart-pulse', 'graduation-cap', 'gamepad-2', 'shopping-bag', 'receipt', 'repeat',

@@ -147,7 +147,7 @@ function CashFlowReport({ filters }) {
               <XAxis dataKey="date" tickFormatter={shortDate} stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
               <YAxis tickFormatter={compactMoney} width={70} stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
               <Tooltip formatter={(v) => money(v)} labelFormatter={date} />
-              <Area type="stepAfter" dataKey="balance" name="Saldo" stroke="#2563EB" fill="#2563EB" fillOpacity={0.15} strokeWidth={2} />
+              <Area type="stepAfter" dataKey="balance" name="Saldo" stroke="#22D3EE" fill="#22D3EE" fillOpacity={0.15} strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         ) : (

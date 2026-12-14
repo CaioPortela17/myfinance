@@ -79,7 +79,7 @@ export function MonthPicker({ year, month, onShift }) {
 
 export function ProgressBar({ percent, color, tone }) {
   const value = Math.max(0, Math.min(100, percent))
-  const bg = tone === 'exceeded' ? '#DC2626' : tone === 'warning' ? '#F59E0B' : color || '#2563EB'
+  const bg = tone === 'exceeded' ? '#FF3B5C' : tone === 'warning' ? '#F59E0B' : color || '#22D3EE'
   return (
     <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
       <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${value}%`, backgroundColor: bg }} />

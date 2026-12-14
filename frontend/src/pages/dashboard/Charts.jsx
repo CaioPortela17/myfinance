@@ -35,8 +35,8 @@ export function IncomeExpenseChart({ data }) {
         <YAxis tickFormatter={compactMoney} width={70} {...axis} />
         <Tooltip content={<ChartTooltip labelFormatter={monthTick} />} cursor={{ fill: '#94a3b8', fillOpacity: 0.08 }} />
         <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-        <Bar dataKey="income" name="Receitas" fill="#16A34A" radius={[6, 6, 0, 0]} maxBarSize={28} />
-        <Bar dataKey="expense" name="Despesas" fill="#DC2626" radius={[6, 6, 0, 0]} maxBarSize={28} />
+        <Bar dataKey="income" name="Receitas" fill="#14C38E" radius={[6, 6, 0, 0]} maxBarSize={28} />
+        <Bar dataKey="expense" name="Despesas" fill="#FF3B5C" radius={[6, 6, 0, 0]} maxBarSize={28} />
       </BarChart>
     </ResponsiveContainer>
   )
@@ -48,15 +48,15 @@ export function BalanceChart({ data }) {
       <AreaChart data={data} margin={{ left: -8, right: 8, top: 8 }}>
         <defs>
           <linearGradient id="balanceFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2563EB" stopOpacity={0.3} />
-            <stop offset="100%" stopColor="#2563EB" stopOpacity={0} />
+            <stop offset="0%" stopColor="#FF2D95" stopOpacity={0.3} />
+            <stop offset="100%" stopColor="#FF2D95" stopOpacity={0} />
           </linearGradient>
         </defs>
         <CartesianGrid vertical={false} stroke="#94a3b8" strokeOpacity={0.2} />
         <XAxis dataKey="key" tickFormatter={monthTick} {...axis} />
         <YAxis tickFormatter={compactMoney} width={70} {...axis} />
         <Tooltip content={<ChartTooltip labelFormatter={monthTick} />} />
-        <Area type="monotone" dataKey="balance" name="Saldo" stroke="#2563EB" strokeWidth={2.5} fill="url(#balanceFill)" />
+        <Area type="monotone" dataKey="balance" name="Saldo" stroke="#22D3EE" strokeWidth={2.5} fill="url(#balanceFill)" />
       </AreaChart>
     </ResponsiveContainer>
   )
@@ -72,7 +72,7 @@ export function MonthlyExpensesChart({ data }) {
         <Tooltip content={<ChartTooltip labelFormatter={monthTick} />} />
         <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
         <Line type="monotone" dataKey="expected" name="Previsto" stroke="#F59E0B" strokeWidth={2} strokeDasharray="5 4" dot={false} />
-        <Line type="monotone" dataKey="realized" name="Pago" stroke="#DC2626" strokeWidth={2.5} dot={{ r: 3 }} />
+        <Line type="monotone" dataKey="realized" name="Pago" stroke="#FF3B5C" strokeWidth={2.5} dot={{ r: 3 }} />
       </LineChart>
     </ResponsiveContainer>
   )

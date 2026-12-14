@@ -21,6 +21,11 @@ const Goals = lazy(() => import('./pages/goals/Goals'))
 const Budgets = lazy(() => import('./pages/budgets/Budgets'))
 const Reports = lazy(() => import('./pages/reports/Reports'))
 const Profile = lazy(() => import('./pages/profile/Profile'))
+const Cards = lazy(() => import('./pages/cards/Cards'))
+const Recurrences = lazy(() => import('./pages/recurrences/Recurrences'))
+const Admin = lazy(() => import('./pages/admin/Admin'))
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'))
 
 function ThemedToaster() {
   const { theme } = useTheme()
@@ -38,6 +43,8 @@ export default function App() {
               <Route element={<PublicOnlyRoute />}>
                 <Route path="/login" element={<Login />} />
                 <Route path="/cadastro" element={<Register />} />
+                <Route path="/esqueci-senha" element={<ForgotPassword />} />
+                <Route path="/redefinir-senha" element={<ResetPassword />} />
               </Route>
               <Route element={<PrivateRoute />}>
                 <Route path="/app" element={<AppLayout />}>
@@ -51,6 +58,9 @@ export default function App() {
                   <Route path="metas" element={<Goals />} />
                   <Route path="relatorios" element={<Reports />} />
                   <Route path="perfil" element={<Profile />} />
+                  <Route path="cartoes" element={<Cards />} />
+                  <Route path="recorrencias" element={<Recurrences />} />
+                  <Route path="admin" element={<Admin />} />
                 </Route>
               </Route>
               <Route path="*" element={<NotFound />} />
