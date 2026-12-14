@@ -12,6 +12,7 @@ const User = sequelize.define(
     birth_date: { type: DataTypes.DATEONLY },
     role: { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'user' },
     status: { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'active' },
+    last_login_at: { type: DataTypes.DATE },
   },
   {
     tableName: 'users',

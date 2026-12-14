@@ -6,13 +6,18 @@ const { today, monthRange, lastMonths, addDays } = require('../utils/dates');
 const { totalBalance } = require('./balanceService');
 const { transaction: serializeTx } = require('./serializers');
 const { include } = require('./transactionService');
+const cardSpending = require('./cardSpending');
+const { generate } = require('./recurrenceService');
 
 const S = env.DB_SCHEMA;
 const q = (sql, replacements) => sequelize.query(sql, { replacements, type: sequelize.QueryTypes.SELECT });
 
 // RN008/RN009: indicadores do usuário autenticado no mês/ano selecionados
 async function summary(userId, year, month) {
+  await generate(userId); // garante as despesas recorrentes do período
   const { start, end } = monthRange(year, month);
+  const cards = await cardSpending.paidByMonth(userId, start, end);
+  const cardPaid = [...cards.values()].reduce((s, v) => s + v, 0);
   const [row] = await q(
     `SELECT
        COALESCE(SUM(amount) FILTER (WHERE type='income'  AND status<>'canceled' AND competence_date BETWEEN :start AND :end), 0) AS income_month,
@@ -28,13 +33,14 @@ async function summary(userId, year, month) {
     { userId, start, end, today: today() }
   );
   const received = toCents(row.income_received);
-  const paid = toCents(row.expense_paid);
+  const paid = toCents(row.expense_paid) + cardPaid;
   return {
     year,
     month,
     total_balance: toReais(await totalBalance(userId)),
     income_month: toReais(toCents(row.income_month)),
-    expense_month: toReais(toCents(row.expense_month)),
+    expense_month: toReais(toCents(row.expense_month) + cardPaid),
+    card_paid: toReais(cardPaid),
     income_received: toReais(received),
     income_pending: toReais(toCents(row.income_pending)),
     expense_paid: toReais(paid),
@@ -62,13 +68,14 @@ async function cashFlow(userId, year, month, count = 6) {
     { userId, first, last }
   );
   const byMonth = new Map(rows.map((r) => [r.ym, r]));
+  const cards = await cardSpending.paidByMonth(userId, first, last);
   const balances = await Promise.all(months.map((m) => totalBalance(userId, monthRange(m.year, m.month).end)));
 
   return months.map((m, i) => {
     const key = `${m.year}-${String(m.month).padStart(2, '0')}`;
     const r = byMonth.get(key);
     const income = toCents(r?.income);
-    const expense = toCents(r?.expense);
+    const expense = toCents(r?.expense) + (cards.get(key) || 0);
     return {
       key,
       year: m.year,
@@ -94,6 +101,17 @@ async function expensesByCategory(userId, year, month) {
       ORDER BY total DESC`,
     { userId, start, end }
   );
+  // Soma os gastos no cartão (faturas pagas no mês) por categoria
+  const cards = await cardSpending.paidByCategory(userId, start, end);
+  if (cards.size) {
+    const cats = await q(`SELECT id, name, color, icon FROM "${S}".categories WHERE id IN (:ids)`, { ids: [...cards.keys()] });
+    for (const c of cats) {
+      const found = rows.find((r) => r.id === c.id);
+      if (found) found.total = toCents(found.total) / 100 + cards.get(c.id) / 100;
+      else rows.push({ ...c, total: cards.get(c.id) / 100 });
+    }
+    rows.sort((a, b) => toCents(b.total) - toCents(a.total));
+  }
   const total = rows.reduce((s, r) => s + toCents(r.total), 0);
   return rows.map((r) => ({
     category_id: r.id,

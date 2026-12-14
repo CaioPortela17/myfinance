@@ -4,6 +4,7 @@ const AppError = require('../utils/AppError');
 const { fromCents, toCents, toReais } = require('../utils/money');
 const { monthRange } = require('../utils/dates');
 const { findUsable } = require('./categoryService');
+const cardSpending = require('./cardSpending');
 
 const S = env.DB_SCHEMA;
 
@@ -18,7 +19,10 @@ async function spentByCategory(userId, year, month) {
       GROUP BY category_id`,
     { replacements: { userId, start, end }, type: sequelize.QueryTypes.SELECT }
   );
-  return new Map(rows.map((r) => [r.category_id, toCents(r.spent)]));
+  const map = new Map(rows.map((r) => [r.category_id, toCents(r.spent)]));
+  // Compras no cartão contam quando a fatura é paga
+  for (const [cat, cents] of await cardSpending.paidByCategory(userId, start, end)) map.set(cat, (map.get(cat) || 0) + cents);
+  return map;
 }
 
 // Monta o progresso do orçamento, com alertas de 80% (RN072) e estouro (RN073)

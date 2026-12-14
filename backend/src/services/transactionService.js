@@ -91,6 +91,7 @@ function summarize(rows) {
 }
 
 async function list(userId, filters = {}) {
+  await require('./recurrenceService').generate(userId);
   const where = buildWhere(userId, filters);
   const page = filters.page || 1;
   const limit = filters.limit || 50;

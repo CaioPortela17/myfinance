@@ -10,6 +10,12 @@ const FinancialGoal = require('./FinancialGoal');
 const GoalContribution = require('./GoalContribution');
 const Budget = require('./Budget');
 const BudgetCategory = require('./BudgetCategory');
+const CreditCard = require('./CreditCard');
+const Invoice = require('./Invoice');
+const Purchase = require('./Purchase');
+const Installment = require('./Installment');
+const RecurringExpense = require('./RecurringExpense');
+const PasswordReset = require('./PasswordReset');
 
 User.hasMany(Account, { foreignKey: 'user_id', as: 'accounts' });
 Account.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
@@ -38,7 +44,29 @@ Budget.hasMany(BudgetCategory, { foreignKey: 'budget_id', as: 'items' });
 BudgetCategory.belongsTo(Budget, { foreignKey: 'budget_id', as: 'budget' });
 BudgetCategory.belongsTo(Category, { foreignKey: 'category_id', as: 'category' });
 
+CreditCard.belongsTo(Account, { foreignKey: 'account_id', as: 'account' });
+CreditCard.hasMany(Invoice, { foreignKey: 'credit_card_id', as: 'invoices' });
+CreditCard.hasMany(Purchase, { foreignKey: 'credit_card_id', as: 'purchases' });
+Invoice.belongsTo(CreditCard, { foreignKey: 'credit_card_id', as: 'card' });
+Invoice.hasMany(Installment, { foreignKey: 'invoice_id', as: 'installments' });
+Purchase.belongsTo(CreditCard, { foreignKey: 'credit_card_id', as: 'card' });
+Purchase.belongsTo(Category, { foreignKey: 'category_id', as: 'category' });
+Purchase.hasMany(Installment, { foreignKey: 'purchase_id', as: 'installments' });
+Installment.belongsTo(Purchase, { foreignKey: 'purchase_id', as: 'purchase' });
+Installment.belongsTo(Invoice, { foreignKey: 'invoice_id', as: 'invoice' });
+FinancialMovement.belongsTo(Invoice, { foreignKey: 'invoice_id', as: 'invoice' });
+RecurringExpense.belongsTo(Account, { foreignKey: 'account_id', as: 'account' });
+RecurringExpense.belongsTo(Category, { foreignKey: 'category_id', as: 'category' });
+RecurringExpense.hasMany(Transaction, { foreignKey: 'recurrence_id', as: 'occurrences' });
+Transaction.belongsTo(RecurringExpense, { foreignKey: 'recurrence_id', as: 'recurrence' });
+
 module.exports = {
+  CreditCard,
+  Invoice,
+  Purchase,
+  Installment,
+  RecurringExpense,
+  PasswordReset,
   sequelize,
   User,
   Account,

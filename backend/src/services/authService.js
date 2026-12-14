@@ -30,6 +30,7 @@ async function login({ email, password }) {
   // RN007: usuário desativado não faz login
   if (user.status !== 'active') throw new AppError('Sua conta está desativada.', 403);
 
+  await user.update({ last_login_at: new Date() });
   return { token: signToken(user), user: publicUser(user) };
 }
 
@@ -64,7 +65,11 @@ async function deleteAccount(userId, { password }) {
   const S = User.getTableName().schema;
   await sequelize.transaction(async (t) => {
     // Remove primeiro o que tem ON DELETE RESTRICT para as contas/categorias
-    for (const table of ['financial_movements', 'transactions', 'transfers']) {
+    await sequelize.query(
+      `DELETE FROM "${S}"."installments" i USING "${S}"."purchases" p WHERE i.purchase_id = p.id AND p.user_id = :userId`,
+      { replacements: { userId }, transaction: t }
+    );
+    for (const table of ['financial_movements', 'purchases', 'invoices', 'credit_cards', 'transactions', 'recurring_expenses', 'transfers']) {
       await sequelize.query(`DELETE FROM "${S}"."${table}" WHERE user_id = :userId`, {
         replacements: { userId },
         transaction: t,

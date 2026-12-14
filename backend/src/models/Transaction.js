@@ -17,6 +17,7 @@ const Transaction = sequelize.define(
     payment_date: { type: DataTypes.DATEONLY },
     status: { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'pending' },
     notes: { type: DataTypes.TEXT },
+    recurrence_id: { type: DataTypes.INTEGER },
   },
   { tableName: 'transactions' }
 );

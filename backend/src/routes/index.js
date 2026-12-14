@@ -11,6 +11,8 @@ const userController = require('../controllers/userController');
 const { accounts, categories, transactions, transfers, goals, budgets } = require('../controllers/financeControllers');
 const dashboard = require('../controllers/dashboardController');
 const reports = require('../controllers/reportController');
+const x = require('../controllers/extraControllers');
+const requireAdmin = require('../middlewares/admin');
 
 const router = express.Router();
 
@@ -18,6 +20,8 @@ const router = express.Router();
 router.post('/auth/register', authLimiter, validate(a.register), authController.register);
 router.post('/auth/login', authLimiter, validate(a.login), authController.login);
 router.get('/auth/me', auth, authController.me);
+router.post('/auth/forgot-password', authLimiter, validate(a.forgot), x.password.forgot);
+router.post('/auth/reset-password', authLimiter, validate(a.reset), x.password.reset);
 
 // Daqui para baixo todas as rotas exigem token JWT
 router.use(auth);
@@ -98,5 +102,42 @@ router.get('/reports/income', reportFilters, reports.income);
 router.get('/reports/expenses', reportFilters, reports.expenses);
 router.get('/reports/cash-flow', cashFlowFilters, reports.cashFlow);
 router.get('/reports/export/csv', reportFilters, reports.exportCsv);
+
+// ---------- Notificações ----------
+router.get('/notifications', x.notifications.list);
+
+// ---------- Cartões, faturas e compras parceladas ----------
+router.get('/credit-cards', x.cards.list);
+router.post('/credit-cards', validate(f.card), x.cards.create);
+router.get('/credit-cards/:id', x.cards.get);
+router.put('/credit-cards/:id', validate(f.card), x.cards.update);
+router.delete('/credit-cards/:id', x.cards.remove);
+router.get('/credit-cards/:id/invoices', x.cards.invoices);
+router.get('/invoices/:id', x.invoices.get);
+router.patch('/invoices/:id/pay', validate(f.payInvoice), x.invoices.pay);
+router.patch('/invoices/:id/unpay', x.invoices.unpay);
+router.get('/purchases', x.purchases.list);
+router.post('/purchases', validate(f.purchase), x.purchases.create);
+router.get('/purchases/:id', x.purchases.get);
+router.get('/purchases/:id/installments', x.purchases.installments);
+router.delete('/purchases/:id', x.purchases.cancel);
+
+// ---------- Despesas recorrentes ----------
+router.get('/recurrences', x.recurrences.list);
+router.post('/recurrences', validate(f.recurrence), x.recurrences.create);
+router.get('/recurrences/:id', x.recurrences.get);
+router.put('/recurrences/:id', validate(f.recurrence), x.recurrences.update);
+router.patch('/recurrences/:id/pause', x.recurrences.pause);
+router.patch('/recurrences/:id/resume', x.recurrences.resume);
+router.delete('/recurrences/:id', x.recurrences.end);
+
+// ---------- Administração ----------
+const adminStatus = validate(z.object({ status: z.enum(['active', 'inactive']) }));
+router.get('/admin/stats', requireAdmin, x.admin.stats);
+router.get('/admin/users', requireAdmin, x.admin.users);
+router.patch('/admin/users/:id/status', requireAdmin, adminStatus, x.admin.setUserStatus);
+router.get('/admin/categories', requireAdmin, x.admin.categories);
+router.post('/admin/categories', requireAdmin, validate(f.category), x.admin.createCategory);
+router.put('/admin/categories/:id', requireAdmin, validate(f.category), x.admin.updateCategory);
 
 module.exports = router;

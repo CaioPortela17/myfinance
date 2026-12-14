@@ -9,6 +9,7 @@ const FinancialMovement = sequelize.define(
     account_id: { type: DataTypes.INTEGER, allowNull: false },
     transaction_id: { type: DataTypes.INTEGER },
     transfer_id: { type: DataTypes.INTEGER },
+    invoice_id: { type: DataTypes.INTEGER },
     type: { type: DataTypes.STRING(3), allowNull: false }, // in | out
     amount: { type: DataTypes.DECIMAL(14, 2), allowNull: false },
     movement_date: { type: DataTypes.DATEONLY, allowNull: false },

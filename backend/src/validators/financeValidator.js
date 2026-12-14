@@ -104,3 +104,46 @@ module.exports = {
   contribution,
   budget,
 };
+
+const day = (label) => z.coerce.number({ error: `${label} é obrigatório.` }).int().min(1, `${label} deve ser entre 1 e 28.`).max(28, `${label} deve ser entre 1 e 28.`);
+
+const card = z.object({
+  name: z.string({ error: 'O nome do cartão é obrigatório.' }).trim().min(1, 'O nome do cartão é obrigatório.').max(80),
+  institution: optionalText(80),
+  credit_limit: money('O limite'), // RN045
+  closing_day: day('O dia de fechamento'), // RN046
+  due_day: day('O dia de vencimento'),
+  account_id: id('A conta de pagamento'),
+  color: color.optional(),
+  status: z.enum(['active', 'inactive']).optional(),
+});
+
+const purchase = z.object({
+  credit_card_id: id('O cartão'),
+  category_id: id('A categoria'),
+  description: z.string({ error: 'A descrição é obrigatória.' }).trim().min(1, 'A descrição é obrigatória.').max(160),
+  total_amount: money('O valor total'), // RN052
+  purchase_date: date('A data da compra'),
+  installments_count: z.coerce.number().int('Parcelas deve ser um número inteiro.').min(1, 'Mínimo de 1 parcela.').max(48, 'Máximo de 48 parcelas.'), // RN053
+});
+
+const payInvoice = z.object({
+  account_id: z.coerce.number().int().positive().optional(),
+  payment_date: date('A data do pagamento').optional(),
+});
+
+const recurrence = z.object({
+  description: z.string({ error: 'A descrição é obrigatória.' }).trim().min(1, 'A descrição é obrigatória.').max(160),
+  amount: money(),
+  account_id: id('A conta'),
+  category_id: id('A categoria'),
+  frequency: z.enum(['weekly', 'monthly', 'bimonthly', 'quarterly', 'semiannual', 'annual'], { error: 'Frequência inválida.' }),
+  start_date: date('A data inicial'),
+  end_date: optionalDate('A data final').optional(), // RN042
+  apply_to_pending: z.boolean().optional(), // RN044
+});
+
+module.exports.card = card;
+module.exports.purchase = purchase;
+module.exports.payInvoice = payInvoice;
+module.exports.recurrence = recurrence;

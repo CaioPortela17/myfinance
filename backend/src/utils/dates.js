@@ -31,3 +31,14 @@ function addDays(dateStr, days) {
 }
 
 module.exports = { today, monthRange, lastMonths, addDays, pad };
+
+// Soma meses mantendo o dia (limitado ao último dia do mês)
+function addMonths(dateStr, months, day) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const target = new Date(Date.UTC(y, m - 1 + months, 1));
+  const last = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(day || d, last));
+  return target.toISOString().slice(0, 10);
+}
+
+module.exports.addMonths = addMonths;

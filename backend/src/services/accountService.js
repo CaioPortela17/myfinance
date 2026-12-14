@@ -105,7 +105,7 @@ async function statement(userId, id) {
       amount: reais(m.amount),
       movement_date: m.movement_date,
       description: m.description,
-      origin: m.transaction_id ? 'transaction' : 'transfer',
+      origin: m.transaction_id ? 'transaction' : m.transfer_id ? 'transfer' : 'invoice',
       category: m.transaction?.category ? { name: m.transaction.category.name, color: m.transaction.category.color } : null,
       balance_after: toReais(running),
     };

@@ -37,3 +37,9 @@ const deleteAccount = z.object({
 });
 
 module.exports = { register, login, updateProfile, changePassword, deleteAccount };
+
+module.exports.forgot = z.object({ email });
+module.exports.reset = z.object({
+  token: z.string({ error: 'Link inválido.' }).min(20, 'Link inválido.').max(200),
+  password,
+});

@@ -39,6 +39,7 @@ function transaction(t) {
     status: r.status,
     display_status: displayStatus(r),
     notes: r.notes,
+    recurrence_id: r.recurrence_id,
     account: accountRef(r.account),
     category: category(r.category),
     created_at: r.created_at,
